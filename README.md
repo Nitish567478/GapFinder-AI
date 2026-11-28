@@ -62,6 +62,15 @@ Open [http://localhost:5173](http://localhost:5173).
 
 The local frontend uses Vite's proxy to reach `http://localhost:8000/api`. Production builds use the configured Render API URL. To use a different backend, set `VITE_API_BASE_URL` to its full API base URL, including `/api`, before building the frontend.
 
+## Deploy the frontend to Vercel
+
+1. Import the GitHub repository into Vercel.
+2. Set the project root directory to `frontend`.
+3. Use the Vite framework preset, build command `npm run build`, and output directory `dist`.
+4. Deploy. The Vercel configuration includes a fallback for React Router routes such as `/login` and `/dashboard`.
+
+The production frontend already connects to the Render API. Set `VITE_API_BASE_URL` in the Vercel project only if you want to use another backend.
+
 ## Demo account
 
 - Email: `student@demo.com`
