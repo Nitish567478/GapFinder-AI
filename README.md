@@ -60,6 +60,8 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
+The local frontend uses Vite's proxy to reach `http://localhost:8000/api`. Production builds use the configured Render API URL. To use a different backend, set `VITE_API_BASE_URL` to its full API base URL, including `/api`, before building the frontend.
+
 ## Demo account
 
 - Email: `student@demo.com`
