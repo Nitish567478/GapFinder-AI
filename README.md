@@ -40,7 +40,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `backend/.env` and set a private `JWT_SECRET`. Add `GEMINI_API_KEY` if you want to enable Gemini-backed responses. Then start the API:
+Edit `backend/.env` and set a private, random `JWT_SECRET` with at least 32 characters. Add `GEMINI_API_KEY` if you want to enable Gemini-backed responses. On Render, set both values in the service's Environment settings; the backend will not start without a valid `JWT_SECRET`. Then start the API:
 
 ```powershell
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload

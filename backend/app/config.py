@@ -15,9 +15,12 @@ class Settings:
     VECTOR_STORE_PATH: str = os.getenv("VECTOR_STORE_PATH", str(BASE_DIR / "storage" / "chroma_db"))
     UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", str(BASE_DIR / "storage" / "uploads"))
     
-    JWT_SECRET: str = os.getenv("JWT_SECRET", "gapfinder_super_secret_jwt_key_hackathon_2026_change_in_production")
+    JWT_SECRET: str = os.getenv("JWT_SECRET", "").strip()
     JWT_ALGORITHM: str = os.getenv("JWT_ALGORITHM", "HS256")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
+
+if len(Settings.JWT_SECRET) < 32:
+    raise RuntimeError("Set JWT_SECRET to a random value of at least 32 characters.")
 
 settings = Settings()
 
