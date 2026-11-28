@@ -32,9 +32,18 @@ def seed_database():
             print(f"[Seeding] Demo student already exists: {demo_user.id}")
 
                                                        
-        existing_doc = db.query(Document).filter(Document.user_id == demo_user.id).first()
-        if existing_doc:
-            print("[Seeding] Demo materials already exist for demo student. Skipping duplication.")
+        has_learning_data = any(
+            (
+                db.query(Document.id).filter(Document.user_id == demo_user.id).first(),
+                db.query(Topic.id).filter(Topic.user_id == demo_user.id).first(),
+                db.query(Quiz.id).filter(Quiz.user_id == demo_user.id).first(),
+                db.query(QuizAttempt.id).filter(QuizAttempt.user_id == demo_user.id).first(),
+                db.query(GapReport.id).filter(GapReport.user_id == demo_user.id).first(),
+                db.query(RevisionPlan.id).filter(RevisionPlan.user_id == demo_user.id).first(),
+            )
+        )
+        if has_learning_data:
+            print("[Seeding] Demo learning data already exists. Skipping duplication.")
             return
 
                                            

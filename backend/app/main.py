@@ -9,6 +9,7 @@ from .routes import (
     revision_plans, progress, tutor
 )
 from .services.security import get_password_hash
+from .seed_demo import seed_database
 
                         
 Base.metadata.create_all(bind=engine)
@@ -36,6 +37,7 @@ ensure_demo_user()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     ensure_demo_user()
+    seed_database()
     yield
 
 app = FastAPI(

@@ -76,7 +76,9 @@ The production frontend already connects to the Render API. Set `VITE_API_BASE_U
 - Email: `student@demo.com`
 - Password: `demo123`
 
-The demo account is created when the backend starts if it does not already exist. To load the bundled walkthrough data into an empty demo account, run this from `backend`:
+The demo account is created when the backend starts if it does not already exist. The bundled sample materials, topics, quiz results, gap report, and revision plan are added automatically when that account has no learning data. Existing demo learning data and all other student accounts are left unchanged.
+
+To manually seed an empty demo account from `backend`, run:
 
 ```powershell
 python -m app.seed_demo
@@ -100,4 +102,4 @@ python test_api.py
 
 ## Local data and configuration
 
-The backend stores the SQLite database, uploaded files, and vector data under `backend/storage/`. Keep this local data and your `.env` file private; neither should be committed to source control.
+The backend stores the SQLite database, uploaded files, and vector data under `backend/storage/`. Local development data and a Render instance's temporary filesystem are not a durable backup. Configure persistent storage or a managed database and file store if student uploads and progress must survive service restarts. Keep this data and your `.env` file private; neither should be committed to source control.
